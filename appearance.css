@@ -88,3 +88,10 @@
 .album-search button{border:0;background:var(--look-soft);color:var(--look-ink);padding:8px 14px;border-radius:24px;min-height:44px}
 .album-nav svg{width:17px;height:17px}
 @media(max-width:760px){:root[data-layout=album] .album-nav a{grid-template-rows:17px auto;gap:3px;align-content:center;min-height:52px}}
+
+/* Keep keyboard navigation visible; never ring the menu for a pointer tap. */
+:is(.mast .nav-toggle,.site-menu nav a){-webkit-tap-highlight-color:transparent}
+html[data-menu-pointer] :is(.mast .nav-toggle,.site-menu nav a):focus{
+  outline:none;
+  box-shadow:none;
+}

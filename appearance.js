@@ -8,6 +8,12 @@
   const state = Object.fromEntries(Object.entries(defaults).map(([k,v])=>[k,valid[k].includes(saved[k])?saved[k]:v]));
   function apply() { Object.assign(root.dataset,state); }
   apply();
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest?.('.mast .nav-toggle,.site-menu,.appearance-panel')) root.dataset.menuPointer='';
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(['Tab','Enter',' ','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) delete root.dataset.menuPointer;
+  },true);
   document.addEventListener('DOMContentLoaded',()=>{
     const panel=document.querySelector('#appearance');
     let opener;
